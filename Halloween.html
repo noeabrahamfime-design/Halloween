@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¡Feliz Halloween! 🎃</title>
+  <style>
+    :root { --bg:#0b0e10; --fg:#e2e8f0; --accent:#ff5c5c; --ok:#22c55e }
+    *{box-sizing:border-box} 
+    body{
+      margin:0;
+      background:radial-gradient(1200px 700px at 10% -10%, #111 0%, #0b0e10 50%, #000 100%);
+      color:var(--fg);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      min-height:100dvh;
+      display:grid;
+      place-items:center;
+    }
+    .card{
+      width:min(800px,92vw);
+      background:#0f1216;
+      border:1px solid #1f2937;
+      border-radius:18px;
+      box-shadow:0 10px 40px rgba(0,0,0,.4);
+      overflow:hidden;
+    }
+    header{padding:22px 22px 10px; border-bottom:1px solid #1f2937}
+    .badge{
+      display:inline-flex; gap:8px; align-items:center; font-size:.9rem;
+      color:#fca5a5; background:rgba(252,165,165,.08); border:1px solid rgba(252,165,165,.25);
+      padding:6px 10px; border-radius:999px;
+    }
+    main{padding:22px}
+    .terminal{
+      background:#0a0d10; border:1px solid #1f2937; border-radius:14px;
+      padding:18px; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      min-height:190px; position:relative; overflow:hidden;
+    }
+    .scanline{
+      position:absolute; inset:0;
+      background:repeating-linear-gradient(180deg, transparent 0 3px, rgba(255,255,255,.035) 3px 4px);
+      mix-blend-mode:soft-light; pointer-events:none;
+    }
+    .type{white-space:pre-wrap; line-height:1.4}
+    .progress{
+      margin-top:16px; height:12px; background:#11161b; border:1px solid #243445;
+      border-radius:999px; overflow:hidden;
+    }
+    .bar{
+      height:100%; width:0%; background:linear-gradient(90deg, #c026d3, #fb7185, #f59e0b);
+      transition:width .25s linear;
+    }
+    .hint{margin-top:12px; font-size:.9rem; color:#94a3b8}
+    .reveal{
+      display:none; margin-top:18px; padding:16px; border:1px solid #1f2937;
+      border-radius:12px; background:#0b1320;
+    }
+    .reveal h2{margin:0 0 8px 0; color:var(--ok)}
+    footer{padding:14px 22px 22px; color:#94a3b8; font-size:.9rem}
+    .blink{animation:blink 1s steps(2, start) infinite}
+    @keyframes blink{to{visibility:hidden}}
+    .center{display:flex; align-items:center; gap:10px; margin-top:10px}
+    .ghost{font-size:22px}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <header>
+      <span class="badge">⚠️ Alerta de Seguridad • Simulación</span>
+    </header>
+    <main>
+      <div class="terminal" aria-live="polite" aria-atomic="true">
+        <div class="scanline"></div>
+        <div class="type" id="type"></div>
+        <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+        <div class="hint" id="hint">Analizando… no cierres esta ventana <span class="blink">▍</span></div>
+        <div class="reveal" id="reveal" role="region" aria-label="Mensaje de Halloween">
+          <h2>🎃 ¡Feliz Halloween! ¡Es una broma! 👻</h2>
+          <p>Tranquil@: <strong>no recolectamos, enviamos ni guardamos ningún dato</strong>. Esto es un ejercicio para recordarte que <em>nunca</em> escanees códigos QR desconocidos ni escribas datos personales en sitios que no reconozcas.</p>
+          <ul>
+            <li>Verifica el dominio antes de interactuar.</li>
+            <li>Desconfía de mensajes que generen prisa o miedo.</li>
+            <li>Activa el doble factor de autenticación en tus cuentas.</li>
+          </ul>
+          <div class="center"><span class="ghost">🕸️</span><span>Comparte seguridad, no sustos.</span></div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      Hecho con fines educativos. Si escaneaste esto desde un QR, respira: fue una simulación segura.
+    </footer>
+  </div>
+
+  <script>
+    const lines = [
+      "[OK] Cargando módulos del navegador…",
+      "[OK] Inicializando verificación de integridad…",
+      "[INFO] Verificando origen del acceso QR…",
+      "[WARN] Conexión no autenticada… reintentando",
+      "[OK] Canal establecido",
+      "[INFO] Analizando huellas del dispositivo…",
+      "[INFO] Buscando credenciales…",
+      "[WARN] Riesgo potencial detectado: ¡Halloween!",
+      "[INFO] Preparando reporte…",
+    ];
+
+    const typeEl = document.getElementById('type');
+    const barEl  = document.getElementById('bar');
+    const hintEl = document.getElementById('hint');
+    const reveal = document.getElementById('reveal');
+
+    let i = 0, progress = 0;
+
+    function addLine() {
+      if (i < lines.length) {
+        typeEl.textContent += (i ? "\n" : "") + lines[i];
+        i++;
+        progress = Math.min(100, progress + Math.floor(100 / lines.length));
+        barEl.style.width = progress + "%";
+        setTimeout(addLine, 1200 + Math.random() * 500); // líneas más lentas (1.2–1.7 s)
+      } else {
+        // Espera 3 segundos más antes de mostrar la broma (total aprox. 15 s)
+        setTimeout(() => {
+          hintEl.style.display = "none";
+          reveal.style.display = "block";
+          barEl.style.width = "100%";
+        }, 3000);
+      }
+    }
+    addLine();
+  </script>
+</body>
+</html>
